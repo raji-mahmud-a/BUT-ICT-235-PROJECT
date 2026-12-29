@@ -1,1 +1,211 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Libre Baskerville", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Bells University of Technology palette */
+  --color-bells-navy: #082A4A;
+  --color-bells-navy-deep: #061D33;
+  --color-bells-navy-light: #0D3558;
+  --color-bells-gold: #C6A13B;
+  --color-bells-gold-light: #D9BA6C;
+  --color-bells-green: #28734F;
+  --color-bells-blue: #17669A;
+  --color-bells-ivory: #F7F5EF;
+  --color-bells-slate: #263747;
+  --color-bells-white: #FFFFFF;
+}
+
+/* Semantic theme tokens — light mode is the default */
+:root {
+  color-scheme: light;
+  --page-bg: #F7F5EF;
+  --surface: #FFFFFF;
+  --surface-alt: #F1EEE5;
+  --ink: #082A4A;
+  --body: #263747;
+  --muted: #4A5C6E;
+  --line: #DAD6CB;
+  --line-soft: #E7E3D8;
+  --focus: #17669A;
+  --navy: #082A4A;
+  --gold: #C6A13B;
+  --gold-light: #D9BA6C;
+  --green: #28734F;
+  --blue: #17669A;
+  --ivory: #F7F5EF;
+  --slate: #263747;
+}
+
+.dark {
+  color-scheme: dark;
+  --page-bg: #061D33;
+  --surface: #0B2B49;
+  --surface-alt: #08243F;
+  --ink: #F7F5EF;
+  --body: #DCE4EC;
+  --muted: #A9B9C8;
+  --line: #234563;
+  --line-soft: #1A3A58;
+  --focus: #D9BA6C;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--page-bg);
+    color: var(--body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-serif);
+    letter-spacing: -0.012em;
+  }
+
+  /* Clear, consistent keyboard focus indicator */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: #C6A13B;
+    color: #082A4A;
+  }
+}
+
+/* Theme transitions, kept short */
+body,
+header,
+footer,
+main,
+section {
+  transition: background-color 200ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+/* Small motion for overlays only */
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.985) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-in {
+  animation: modalIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-dropdown-in {
+  animation: dropdownIn 140ms ease-out both;
+}
+
+/* Content is never hidden while scrolling */
+.reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* Editorial inline link underline */
+.link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  transition: text-decoration-color 160ms ease;
+}
+
+.link-underline:hover,
+.link-underline:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+/* Skip to content accessibility link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background: #082A4A;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 2px;
+  box-shadow: 0 4px 12px rgba(6, 29, 51, 0.25);
+  transition: top 150ms ease;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* Decorative pattern retired — kept as a no-op for legacy markup */
+.academic-grid-pattern {
+  background-image: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(8, 42, 74, 0.28);
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(198, 161, 59, 0.4);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .animate-modal-in,
+  .animate-dropdown-in {
+    animation: none !important;
+  }
+}

@@ -2,11 +2,99 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>but-ict-235-project</title>
+    <title>Bells University of Technology | Nigeria's First Private University of Technology</title>
+    <meta
+      name="description"
+      content="Explore Bells University of Technology (BellsTech), Ota, Ogun State — Nigeria's first private university of technology. Discover 7 colleges, accredited engineering, computing, science, environmental, management & agricultural programmes, research, news, and campus life."
+    />
+    <meta
+      name="keywords"
+      content="Bells University of Technology, BellsTech, Ota, Ogun State, private university Nigeria, engineering, computer science, architecture, food technology, management sciences, postgraduate studies, NUC accredited, COREN"
+    />
+    <meta name="author" content="Bells University of Technology" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#F7F5EF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#061D33" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://www.bellsuniversity.edu.ng/" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/images/bells-logo.png" />
+    <link rel="apple-touch-icon" href="/images/bells-logo.png" />
+
+    <!-- Open Graph / Social SEO -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bells University of Technology" />
+    <meta
+      property="og:title"
+      content="Bells University of Technology | Only the Best is Good for Bells"
+    />
+    <meta
+      property="og:description"
+      content="Nigeria's premier private university of technology in Ota, Ogun State. Explore colleges, programmes, world-class research, admissions information, news, and campus life."
+    />
+    <meta property="og:image" content="https://www.bellsuniversity.edu.ng/images/bells-main-gate.png" />
+    <meta property="og:image:alt" content="Main entrance gate of Bells University of Technology, Ota" />
+    <meta property="og:url" content="https://www.bellsuniversity.edu.ng/" />
+    <meta property="og:locale" content="en_NG" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Bells University of Technology | Nigeria's First Private University of Technology"
+    />
+    <meta
+      name="twitter:description"
+      content="Discover 7 colleges, accredited programmes, impactful research, news, and vibrant campus life at Bells University of Technology, Ota."
+    />
+    <meta name="twitter:image" content="https://www.bellsuniversity.edu.ng/images/bells-main-gate.png" />
+
+    <!-- Google Fonts: Academic Serif + Sleek Geometric Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data (JSON-LD) for Search Engines -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CollegeOrUniversity",
+        "name": "Bells University of Technology",
+        "alternateName": ["BellsTech", "Bells University"],
+        "url": "https://www.bellsuniversity.edu.ng/",
+        "logo": "https://www.bellsuniversity.edu.ng/images/bells-logo.png",
+        "image": "https://www.bellsuniversity.edu.ng/images/bells-main-gate.png",
+        "description": "Nigeria's first private university of technology, committed to the development and transformation of society through environment-friendly technologies and innovations.",
+        "foundingDate": "2004",
+        "slogan": "Only the best is good for Bells",
+        "email": "info@bellsuniversity.edu.ng",
+        "telephone": "+234-813-932-7665",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Km 8, Idiroko Road, Benja Village, P.M.B. 1015",
+          "addressLocality": "Ota",
+          "addressRegion": "Ogun State",
+          "addressCountry": "NG"
+        }
+      }
+    </script>
+
+    <!-- Light mode is the default; dark mode applies only when explicitly chosen -->
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('bells-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body>
+  <body class="bg-[#F7F5EF] text-[#263747] dark:bg-[#061D33] dark:text-slate-100 antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
